@@ -74,3 +74,20 @@ npm install
 npm run dev
 ```
 
+
+## Demonstrate the collection workflow
+
+Use a development instance with a working database and an admin account. Choose a unique sample slug such as `portfolio-demo-collection` and images you have permission to publish.
+
+1. Open `/admin/collections`, choose **New Collection**, and fill in the title, slug, season/year, story and image fields. New entries start with **Published** selected, so clear that checkbox before saving a draft.
+2. Save the draft and reopen it in the editor to verify the stored content.
+3. Select **Published**, save, and visit `/collections`. Open the sample collection and compare its title, story and images with the editor.
+4. Capture the editor and public detail page side by side for a portfolio walkthrough. Use sample content and crop out account information.
+
+### Code to explore
+
+- [Collection editor](app/admin/collections/page.tsx) handles draft fields and the publishing checkbox.
+- [Public content loader](lib/public-content.ts) filters published content and supplies bundled fallback content when the database is unavailable or the list is empty.
+- [Collection detail](app/collections/%5Bslug%5D/page.tsx) presents the cover, story, palette and image gallery.
+
+Use a unique sample slug when checking the workflow because bundled collections can still appear through the fallback loader. This guide was checked against source code; a live admin publishing run is still to be verified.
